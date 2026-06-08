@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI 双语翻译助手",
+  "version": "0.1.0",
+  "description": "一键页面双语翻译、划词翻译、英文单词音标与朗读。",
+  "action": {
+    "default_title": "AI 双语翻译助手",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
+  "host_permissions": ["https://api.deepseek.com/*"]
+}
