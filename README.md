@@ -1,4 +1,4 @@
-# AI 双语翻译助手
+# DeepSeek 双语翻译助手
 
 Chrome Manifest V3 翻译扩展 MVP，支持一键页面双语翻译、划词/划句翻译、英文单词 IPA 音标与浏览器本地朗读。
 
