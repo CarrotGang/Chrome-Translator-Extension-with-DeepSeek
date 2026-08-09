@@ -11,6 +11,25 @@ Chrome Manifest V3 翻译扩展 MVP，支持一键页面双语翻译、划词/�
 5. 选择本项目的 `dist` 目录
 6. 打开扩展设置页，填入 DeepSeek API Key
 
+## 从 GitHub 下载后安装
+
+GitHub 下载的源码根目录不能直接导入 Chrome。Chrome 需要加载包含 `manifest.json` 的构建产物目录。
+
+在解压后的项目目录中运行：
+
+```powershell
+npm.cmd install
+npm.cmd run build
+```
+
+然后在 Chrome 的“加载已解压的扩展程序”中选择：
+
+```text
+项目目录\dist
+```
+
+如果选择的是项目根目录，Chrome 会提示“清单文件缺失或不可读取 / 无法加载清单”，这是因为根目录是源码工程，真正的扩展清单会在构建后生成到 `dist/manifest.json`。
+
 ## 开发命令
 
 - `npm.cmd test`：运行单元测试
