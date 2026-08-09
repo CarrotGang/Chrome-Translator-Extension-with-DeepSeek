@@ -30,6 +30,22 @@ npm.cmd run build
 
 如果选择的是项目根目录，Chrome 会提示“清单文件缺失或不可读取 / 无法加载清单”，这是因为根目录是源码工程，真正的扩展清单会在构建后生成到 `dist/manifest.json`。
 
+## 发布可直接安装的压缩包
+
+如果希望使用者下载后不需要运行 `npm.cmd install` 和 `npm.cmd run build`，可以发布构建好的扩展压缩包：
+
+```powershell
+npm.cmd run package:zip
+```
+
+生成文件位于：
+
+```text
+release\chrome-ai-translator-v0.1.0.zip
+```
+
+把这个 zip 上传到 GitHub Releases。使用者下载后解压，然后在 Chrome 的“加载已解压的扩展程序”中选择解压后的目录即可。zip 内部的根目录已经包含 `manifest.json`，不要再选择源码目录。
+
 ## 开发命令
 
 - `npm.cmd test`：运行单元测试
